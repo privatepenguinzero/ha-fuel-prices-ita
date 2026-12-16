@@ -11,12 +11,12 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .api_client import CannotConnect, InvalidData, MimitApiClient
 from .const import (
+    DEFAULT_TOP_COUNT,
     DOMAIN,
     KEY_TOP_STATIONS,
     PRICES_TTL_SECONDS,
     STAT_AVG,
     STATIONS_TTL_SECONDS,
-    TOP_STATIONS_COUNT,
 )
 from .geo_utils import (
     aggregate_prices,
@@ -46,6 +46,7 @@ class FuelPricesCoordinator(DataUpdateCoordinator[CoordinatorData]):
         update_interval_hours: int,
         history: PriceHistoryStore,
         track_entity: str | None = None,
+        top_count: int = DEFAULT_TOP_COUNT,
     ) -> None:
         super().__init__(
             hass,
@@ -57,6 +58,7 @@ class FuelPricesCoordinator(DataUpdateCoordinator[CoordinatorData]):
         self.latitude = latitude
         self.longitude = longitude
         self._track_entity = track_entity
+        self.top_count = top_count
         self.radius_km = radius_km
         self._fuel_types = fuel_types
         self._show_servito = show_servito
@@ -128,7 +130,7 @@ class FuelPricesCoordinator(DataUpdateCoordinator[CoordinatorData]):
                 result[(fuel_type, is_self)] = {
                     **aggregate,
                     KEY_TOP_STATIONS: top_cheapest_stations(
-                        nearby, fuel_type, is_self, TOP_STATIONS_COUNT
+                        nearby, fuel_type, is_self, self.top_count
                     ),
                     **self._history.stats(fuel_type, is_self, aggregate[STAT_AVG]),
                 }

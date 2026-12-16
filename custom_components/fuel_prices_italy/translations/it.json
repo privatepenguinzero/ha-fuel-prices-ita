@@ -38,7 +38,8 @@
           "address": "Indirizzo del centro (opzionale, lascia vuoto per mantenere il centro attuale)",
           "update_interval_hours": "Intervallo di aggiornamento",
           "show_servito": "Includi prezzi del servito",
-          "track_entity": "Segui la posizione di"
+          "track_entity": "Segui la posizione di",
+          "top_count": "Distributori nella lista dei più economici"
         },
         "data_description": {
           "track_entity": "Facoltativo: cerca intorno a questa persona o dispositivo invece che a un centro fisso (senza GPS resta l'ultima posizione nota)"
@@ -160,7 +161,7 @@
         "name": "Blue Diesel servito max"
       },
       "gasoline_self_top": {
-        "name": "Benzina self top 5 più economiche"
+        "name": "Benzina self top {count} più economiche"
       },
       "gasoline_self_avg_7d": {
         "name": "Benzina self media 7 giorni"
@@ -169,7 +170,7 @@
         "name": "Benzina self trend 7 giorni"
       },
       "gasoline_servito_top": {
-        "name": "Benzina servito top 5 più economiche"
+        "name": "Benzina servito top {count} più economiche"
       },
       "gasoline_servito_avg_7d": {
         "name": "Benzina servito media 7 giorni"
@@ -178,7 +179,7 @@
         "name": "Benzina servito trend 7 giorni"
       },
       "diesel_self_top": {
-        "name": "Gasolio self top 5 più economiche"
+        "name": "Gasolio self top {count} più economiche"
       },
       "diesel_self_avg_7d": {
         "name": "Gasolio self media 7 giorni"
@@ -187,7 +188,7 @@
         "name": "Gasolio self trend 7 giorni"
       },
       "diesel_servito_top": {
-        "name": "Gasolio servito top 5 più economiche"
+        "name": "Gasolio servito top {count} più economiche"
       },
       "diesel_servito_avg_7d": {
         "name": "Gasolio servito media 7 giorni"
@@ -196,7 +197,7 @@
         "name": "Gasolio servito trend 7 giorni"
       },
       "lpg_self_top": {
-        "name": "GPL self top 5 più economiche"
+        "name": "GPL self top {count} più economiche"
       },
       "lpg_self_avg_7d": {
         "name": "GPL self media 7 giorni"
@@ -205,7 +206,7 @@
         "name": "GPL self trend 7 giorni"
       },
       "lpg_servito_top": {
-        "name": "GPL servito top 5 più economiche"
+        "name": "GPL servito top {count} più economiche"
       },
       "lpg_servito_avg_7d": {
         "name": "GPL servito media 7 giorni"
@@ -214,7 +215,7 @@
         "name": "GPL servito trend 7 giorni"
       },
       "methane_self_top": {
-        "name": "Metano self top 5 più economiche"
+        "name": "Metano self top {count} più economiche"
       },
       "methane_self_avg_7d": {
         "name": "Metano self media 7 giorni"
@@ -223,7 +224,7 @@
         "name": "Metano self trend 7 giorni"
       },
       "methane_servito_top": {
-        "name": "Metano servito top 5 più economiche"
+        "name": "Metano servito top {count} più economiche"
       },
       "methane_servito_avg_7d": {
         "name": "Metano servito media 7 giorni"
@@ -232,7 +233,7 @@
         "name": "Metano servito trend 7 giorni"
       },
       "hvo_self_top": {
-        "name": "HVO self top 5 più economiche"
+        "name": "HVO self top {count} più economiche"
       },
       "hvo_self_avg_7d": {
         "name": "HVO self media 7 giorni"
@@ -241,7 +242,7 @@
         "name": "HVO self trend 7 giorni"
       },
       "hvo_servito_top": {
-        "name": "HVO servito top 5 più economiche"
+        "name": "HVO servito top {count} più economiche"
       },
       "hvo_servito_avg_7d": {
         "name": "HVO servito media 7 giorni"
@@ -250,7 +251,7 @@
         "name": "HVO servito trend 7 giorni"
       },
       "blue_diesel_self_top": {
-        "name": "Blue Diesel self top 5 più economiche"
+        "name": "Blue Diesel self top {count} più economiche"
       },
       "blue_diesel_self_avg_7d": {
         "name": "Blue Diesel self media 7 giorni"
@@ -259,7 +260,7 @@
         "name": "Blue Diesel self trend 7 giorni"
       },
       "blue_diesel_servito_top": {
-        "name": "Blue Diesel servito top 5 più economiche"
+        "name": "Blue Diesel servito top {count} più economiche"
       },
       "blue_diesel_servito_avg_7d": {
         "name": "Blue Diesel servito media 7 giorni"

@@ -20,7 +20,8 @@ PRICES_TTL_SECONDS = 6 * 3600
 STATIONS_TTL_SECONDS = 24 * 3600
 
 # --- Cheapest-stations ranking ---
-TOP_STATIONS_COUNT = 5
+DEFAULT_TOP_COUNT = 5
+MAX_TOP_COUNT = 30
 
 # --- Local price history ---
 # MIMIT publishes only the current price, so history is accumulated locally:
@@ -38,6 +39,7 @@ CONF_UPDATE_INTERVAL_HOURS = "update_interval_hours"
 CONF_SHOW_SERVITO = "show_servito"
 # Optional person/device_tracker whose position becomes the search centre
 CONF_TRACK_ENTITY = "track_entity"
+CONF_TOP_COUNT = "top_count"
 
 # --- Defaults ---
 DEFAULT_RADIUS_KM = 5

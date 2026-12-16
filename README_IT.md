@@ -76,7 +76,7 @@ Questa integrazione fa parte dello **store predefinito di HACS** — non serve a
 
 In alternativa usa i badge a un clic in cima alla pagina: il primo apre il repository direttamente nel tuo HACS, il secondo avvia la configurazione.
 
-> **Consiglio per la riconfigurazione:** Dopo la configurazione iniziale, puoi andare nelle opzioni dell'integrazione per modificare il raggio di ricerca, aggiungere o rimuovere tipi di carburante, regolare l'intervallo di aggiornamento, attivare/disattivare i prezzi del servito o spostare il centro di ricerca su un altro indirizzo. Puoi anche scegliere una persona o un dispositivo in **Segui la posizione di**: a ogni aggiornamento la ricerca parte dalla sua ultima posizione nota (comodo con una voce per ogni guidatore). Il raggio è anche un'entità numero **Raggio di ricerca** (1–50 km), da mettere come slider in una dashboard: cambiarlo rifiltra i distributori già scaricati, senza ricaricare l'integrazione.
+> **Consiglio per la riconfigurazione:** Dopo la configurazione iniziale, puoi andare nelle opzioni dell'integrazione per modificare il raggio di ricerca, aggiungere o rimuovere tipi di carburante, regolare l'intervallo di aggiornamento, attivare/disattivare i prezzi del servito o spostare il centro di ricerca su un altro indirizzo. Puoi anche scegliere una persona o un dispositivo in **Segui la posizione di**: a ogni aggiornamento la ricerca parte dalla sua ultima posizione nota (comodo con una voce per ogni guidatore). Il raggio è anche un'entità numero **Raggio di ricerca** (1–50 km), da mettere come slider in una dashboard: cambiarlo rifiltra i distributori già scaricati, senza ricaricare l'integrazione. **Distributori nella lista dei più economici** sceglie quanti distributori tiene la classifica (1–30, predefinito 5).
 >
 > **Monitorare più zone:** Aggiungi l'integrazione più di una volta. Ogni voce può avere il proprio centro di ricerca (un indirizzo personalizzato, oppure la posizione di casa di HA come default), raggio e tipi di carburante — comodo per tenere d'occhio i prezzi vicino a casa e vicino al lavoro contemporaneamente.
 
@@ -174,7 +174,7 @@ Il sensore **cheapest 5** porta con sé la classifica:
 
 | Attributo | Tipo | Descrizione |
 | --- | --- | --- |
-| `stations` | list | Fino a 5 voci, dalla più economica, ognuna con `id` (codice MIMIT dell'impianto), `name`, `brand`, `address`, `price`, `updated` (quando il distributore ha comunicato quel prezzo, `gg/MM/aaaa HH:mm:ss`), `distance_km`, `latitude`, `longitude`. Non salvato nello storico del recorder |
+| `stations` | list | Fino a 5 voci (o il numero scelto nelle opzioni), dalla più economica, ognuna con `id` (codice MIMIT dell'impianto), `name`, `brand`, `address`, `price`, `updated` (quando il distributore ha comunicato quel prezzo, `gg/MM/aaaa HH:mm:ss`), `distance_km`, `latitude`, `longitude`. Non salvato nello storico del recorder |
 | `last_updated` | string | Timestamp dei dati MIMIT |
 | `radius_km` | float | Raggio di ricerca attualmente in uso |
 

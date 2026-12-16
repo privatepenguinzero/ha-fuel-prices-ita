@@ -28,13 +28,16 @@ from .const import (
     CONF_RADIUS_KM,
     CONF_SHOW_SERVITO,
     CONF_TRACK_ENTITY,
+    CONF_TOP_COUNT,
     CONF_UPDATE_INTERVAL_HOURS,
     DEFAULT_FUEL_TYPES,
     DEFAULT_RADIUS_KM,
     DEFAULT_SHOW_SERVITO,
+    DEFAULT_TOP_COUNT,
     DEFAULT_UPDATE_INTERVAL_HOURS,
     DOMAIN,
     FUEL_DISPLAY_NAMES,
+    MAX_TOP_COUNT,
     NOMINATIM_URL,
     NOMINATIM_USER_AGENT,
 )
@@ -245,6 +248,7 @@ class FuelPricesOptionsFlow(OptionsFlow):
                             if user_input.get(CONF_TRACK_ENTITY)
                             else {}
                         ),
+                        CONF_TOP_COUNT: int(user_input[CONF_TOP_COUNT]),
                     }
                 )
 
@@ -285,6 +289,12 @@ class FuelPricesOptionsFlow(OptionsFlow):
                     CONF_SHOW_SERVITO,
                     default=current_opts.get(CONF_SHOW_SERVITO, DEFAULT_SHOW_SERVITO),
                 ): bool,
+                vol.Required(
+                    CONF_TOP_COUNT,
+                    default=current_opts.get(CONF_TOP_COUNT, DEFAULT_TOP_COUNT),
+                ): NumberSelector(
+                    NumberSelectorConfig(min=1, max=MAX_TOP_COUNT, mode=NumberSelectorMode.BOX)
+                ),
             }
         )
         return self.async_show_form(

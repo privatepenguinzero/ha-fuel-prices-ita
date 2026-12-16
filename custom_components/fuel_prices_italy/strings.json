@@ -38,7 +38,8 @@
           "address": "Centre address (optional, leave empty to keep current centre)",
           "update_interval_hours": "Update interval",
           "show_servito": "Include full-service (servito) prices",
-          "track_entity": "Follow the position of"
+          "track_entity": "Follow the position of",
+          "top_count": "Stations in the cheapest list"
         },
         "data_description": {
           "track_entity": "Optional: search around this person or tracker instead of a fixed centre (the last known position is kept when it has no GPS fix)"

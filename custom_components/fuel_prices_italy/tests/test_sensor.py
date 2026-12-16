@@ -208,3 +208,10 @@ def test_top_stations_list_not_recorded():
     from custom_components.fuel_prices_italy.sensor import FuelTopStationsSensor
 
     assert "stations" in FuelTopStationsSensor._unrecorded_attributes
+
+
+def test_top_sensor_name_shows_configured_count():
+    coordinator = _coordinator()
+    coordinator.top_count = 12
+    sensor = FuelTopStationsSensor(coordinator, "test_entry", "gasoline", True, "self")
+    assert sensor._attr_translation_placeholders == {"count": "12"}
