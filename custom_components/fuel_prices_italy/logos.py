@@ -123,7 +123,7 @@ class LogoStore:
             for s, brand in todo.items():
                 try:
                     data, ext = await self._find(brand, s)
-                except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, KeyError) as err:
+                except (TimeoutError, aiohttp.ClientError, ValueError, KeyError) as err:
                     _LOGGER.debug("No logo for %s: %s", brand, err)
                     data = None
                 if data:
@@ -198,7 +198,7 @@ class LogoStore:
                 if r.status != 200 or not ext:
                     return None
                 data = await r.content.read(MAX_BYTES + 1)
-        except (aiohttp.ClientError, asyncio.TimeoutError):
+        except (TimeoutError, aiohttp.ClientError):
             return None
         return (data, ext) if 0 < len(data) <= MAX_BYTES else None
 
