@@ -263,6 +263,11 @@
       "blue_diesel_servito_trend_7d": {
         "name": "Blue Diesel full service 7-day trend"
       }
+    },
+    "number": {
+      "radius": {
+        "name": "Search radius"
+      }
     }
   }
 }
