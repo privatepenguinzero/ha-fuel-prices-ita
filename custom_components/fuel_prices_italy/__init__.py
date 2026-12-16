@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from homeassistant.components.http import StaticPathConfig
@@ -31,6 +32,7 @@ from .logos import URL_PATH as LOGOS_URL_PATH
 from .logos import LogoStore
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+CARD_URL = f"/{DOMAIN}/fuel-stations-card.js"
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
@@ -42,6 +44,20 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         [StaticPathConfig(LOGOS_URL_PATH, str(folder), True)]
     )
     hass.data[LOGOS_KEY] = store
+
+    # The station-list card, loaded in every browser (no Lovelace resource to add).
+    here = Path(__file__).parent
+    version = await hass.async_add_executor_job(
+        lambda: json.loads((here / "manifest.json").read_text())["version"]
+    )
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(CARD_URL, str(here / "frontend" / "fuel-stations-card.js"), False)]
+    )
+    if "frontend" in hass.config.components:
+        from homeassistant.components.frontend import add_extra_js_url
+
+        # The version in the URL makes browsers fetch the new card after an update.
+        add_extra_js_url(hass, f"{CARD_URL}?v={version}")
     return True
 
 

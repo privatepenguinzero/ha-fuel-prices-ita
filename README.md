@@ -4,6 +4,13 @@
 
 ![ha-fuel-prices](assets/header.png)
 
+> **This is a fork** of [nuggetz/ha-fuel-prices-ita](https://github.com/nuggetz/ha-fuel-prices-ita).
+> It adds a station-list dashboard card with brand logos (see [Fuel Stations card](#fuel-stations-card)),
+> plus a few options also offered upstream as pull requests: follow a person's position, a search-radius
+> slider, a configurable number of cheapest stations, and the station id and price date in the list.
+> To use it, add `https://github.com/privatepenguinzero/ha-fuel-prices-ita` as a custom repository
+> (type **Integration**) in the Marketplace/HACS instead of the original.
+
 Monitor real-time Italian fuel prices in Home Assistant using official open data from the Ministry of Enterprises and Made in Italy (MIMIT). Zero authentication, zero cost.
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
@@ -190,6 +197,30 @@ The **7-day trend** sensor exposes `today_avg`, `avg_7d` and `days_collected`.
 | Include full-service prices | On | Toggle to hide all _full_service_ entities |
 
 ---
+
+## Fuel Stations card
+
+The integration ships a card and loads it by itself: no resource to add. Add a card, pick
+**Fuel Stations** and choose one of the "cheapest" sensors.
+
+![Fuel Stations card](assets/fuel-stations-card.png)
+
+Each row shows the brand logo, price, distance and when the station reported the price ("today 07:12"
+or the date). Tapping a station asks which app to open it with: Apple Maps, Google Maps, OpenStreetMap, a
+map inside Home Assistant, or the share sheet. On Android it opens your default maps app directly.
+
+```yaml
+type: custom:fuel-stations-card
+entity: sensor.fuel_prices_italy_gasoline_self_service_cheapest_5
+title: Petrol        # optional
+max_rows: 10         # optional, default: every station the sensor has
+show_date: true      # optional
+```
+
+Logos are downloaded the first time a brand shows up near you, from the OpenStreetMap brand index and
+Wikidata (logo, Facebook picture or the brand's website icon), and kept in `.storage/fuel_prices_italy_logos`.
+Brands without a known logo get a pump icon and are tried again after a week. Logos are trademarks of their
+owners; nothing is bundled with the integration.
 
 ## Dashboard card examples
 

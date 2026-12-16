@@ -4,6 +4,13 @@ Italiano | [English](README.md)
 
 ![ha-fuel-prices](assets/header.png)
 
+> **Questo è un fork** di [nuggetz/ha-fuel-prices-ita](https://github.com/nuggetz/ha-fuel-prices-ita).
+> Aggiunge una card con la lista dei distributori e i loghi dei marchi (vedi [Card Fuel Stations](#card-fuel-stations)),
+> più alcune opzioni proposte anche all'originale come pull request: seguire la posizione di una persona,
+> uno slider per il raggio, il numero di distributori più economici a scelta, il codice e la data del prezzo
+> di ogni distributore. Per usarlo, aggiungi `https://github.com/privatepenguinzero/ha-fuel-prices-ita` come
+> repository personalizzato (tipo **Integrazione**) nel Marketplace/HACS al posto dell'originale.
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
 [![License: MIT](https://img.shields.io/github/license/nuggetz/ha-fuel-prices-ita)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/nuggetz/ha-fuel-prices-ita?display_name=tag)](https://github.com/nuggetz/ha-fuel-prices-ita/releases)
@@ -217,6 +224,31 @@ Il sensore **trend 7 giorni** espone `today_avg`, `avg_7d` e `days_collected`.
 | Includi prezzi servito | Attivo | Interruttore per nascondere tutte le entità _full_service_ |
 
 ---
+
+## Card Fuel Stations
+
+L'integrazione porta con sé una card e la carica da sola: non serve aggiungere risorse. Aggiungi una card,
+scegli **Fuel Stations** e uno dei sensori "più economiche".
+
+![Card Fuel Stations](assets/fuel-stations-card.png)
+
+Ogni riga mostra logo del marchio, prezzo, distanza e quando il distributore ha comunicato il prezzo
+("oggi 07:12" o la data). Toccando un distributore chiede con cosa aprirlo: Apple Mappe, Google Maps,
+OpenStreetMap, una mappa dentro Home Assistant o il menu Condividi. Su Android apre direttamente l'app di
+mappe predefinita.
+
+```yaml
+type: custom:fuel-stations-card
+entity: sensor.fuel_prices_italy_gasoline_self_service_cheapest_5
+title: Benzina       # facoltativo
+max_rows: 10         # facoltativo, di default tutti quelli del sensore
+show_date: true      # facoltativo
+```
+
+I loghi vengono scaricati la prima volta che un marchio compare vicino a te, dall'indice dei marchi di
+OpenStreetMap e da Wikidata (logo, immagine della pagina Facebook o icona del sito), e salvati in
+`.storage/fuel_prices_italy_logos`. I marchi senza logo noto hanno l'icona della pompa e vengono riprovati
+dopo una settimana. I loghi sono marchi dei rispettivi proprietari: l'integrazione non ne contiene nessuno.
 
 ## Esempi di schede per la Dashboard
 

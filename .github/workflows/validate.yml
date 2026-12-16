@@ -37,3 +37,13 @@ jobs:
         run: pytest --cov=custom_components/fuel_prices_italy --cov-report=term-missing -v
         env:
           PYTHONPATH: ${{ github.workspace }}
+
+  card:
+    name: Card tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test 'tests_frontend/*.test.mjs'
