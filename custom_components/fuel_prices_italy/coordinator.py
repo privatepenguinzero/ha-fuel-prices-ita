@@ -45,6 +45,7 @@ class FuelPricesCoordinator(DataUpdateCoordinator[CoordinatorData]):
         show_servito: bool,
         update_interval_hours: int,
         history: PriceHistoryStore,
+        track_entity: str | None = None,
     ) -> None:
         super().__init__(
             hass,
@@ -55,6 +56,7 @@ class FuelPricesCoordinator(DataUpdateCoordinator[CoordinatorData]):
         self._client = MimitApiClient(session)
         self.latitude = latitude
         self.longitude = longitude
+        self._track_entity = track_entity
         self.radius_km = radius_km
         self._fuel_types = fuel_types
         self._show_servito = show_servito
@@ -96,6 +98,13 @@ class FuelPricesCoordinator(DataUpdateCoordinator[CoordinatorData]):
                 )
             else:
                 raise UpdateFailed(f"MIMIT data unavailable: {err}") from err
+
+        # Follow the tracked person; without a GPS fix keep the last centre.
+        if self._track_entity and (state := self.hass.states.get(self._track_entity)):
+            lat = state.attributes.get("latitude")
+            lon = state.attributes.get("longitude")
+            if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
+                self.latitude, self.longitude = lat, lon
 
         merged = merge_prices_with_stations(self._prices_cache, self._stations_cache)
         nearby = filter_stations_by_radius(

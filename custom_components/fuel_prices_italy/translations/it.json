@@ -37,7 +37,11 @@
           "fuel_types": "Tipi di carburante da monitorare",
           "address": "Indirizzo del centro (opzionale, lascia vuoto per mantenere il centro attuale)",
           "update_interval_hours": "Intervallo di aggiornamento",
-          "show_servito": "Includi prezzi del servito"
+          "show_servito": "Includi prezzi del servito",
+          "track_entity": "Segui la posizione di"
+        },
+        "data_description": {
+          "track_entity": "Facoltativo: cerca intorno a questa persona o dispositivo invece che a un centro fisso (senza GPS resta l'ultima posizione nota)"
         }
       }
     },

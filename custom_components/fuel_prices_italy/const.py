@@ -36,6 +36,8 @@ CONF_LATITUDE = "latitude"
 CONF_LONGITUDE = "longitude"
 CONF_UPDATE_INTERVAL_HOURS = "update_interval_hours"
 CONF_SHOW_SERVITO = "show_servito"
+# Optional person/device_tracker whose position becomes the search centre
+CONF_TRACK_ENTITY = "track_entity"
 
 # --- Defaults ---
 DEFAULT_RADIUS_KM = 5
