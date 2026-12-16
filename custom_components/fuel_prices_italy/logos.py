@@ -43,13 +43,17 @@ RETRY_SECONDS = 7 * 24 * 3600
 ERROR_RETRY_SECONDS = 3600  # network trouble: try again soon
 MAX_BYTES = 512 * 1024
 TIMEOUT = aiohttp.ClientTimeout(total=20)
-HEADERS = {"User-Agent": "ha-fuel-prices-ita (Home Assistant integration)"}
+HEADERS = {
+    # Wikimedia refuses (429) clients without a contact URL: https://w.wiki/4wJS
+    "User-Agent": "ha-fuel-prices-ita/0.4 (https://github.com/privatepenguinzero/ha-fuel-prices-ita)"
+}
 # no SVG: it can carry scripts, and the files are served from Home Assistant's origin
 TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
 IMAGE_HOSTS = ("wikimedia.org", "facebook.com", "fbcdn.net")
 MAX_REDIRECTS = 5
 # Regional brands missing from the index: MIMIT flag (slug) -> official site
 SITES = {
+    "af-petroli": "https://afpetroli.it/",
     "loro": "https://www.loro.it/",
     "sia-fuel": "https://www.siafuel.it/",
     "benza": "https://www.b-benza.it/",
@@ -69,6 +73,23 @@ def _allowed(url: str, hosts: Iterable[str]) -> bool:
     parts = urlsplit(url)
     host = (parts.hostname or "").lower()
     return parts.scheme == "https" and any(host == h or host.endswith(f".{h}") for h in hosts)
+
+
+def _is_image(data: bytes, ext: str) -> bool:
+    """The bytes start like the declared type (servers do send empty "image/png")."""
+    if ext == "png":
+        return data.startswith(b"\x89PNG\r\n\x1a\n")
+    if ext == "jpg":
+        return data.startswith(b"\xff\xd8\xff")
+    return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+
+
+async def _read(content: aiohttp.StreamReader, limit: int) -> bytes:
+    """Read until the end or past `limit` (one read() returns only what has arrived so far)."""
+    data = b""
+    while len(data) <= limit and (chunk := await content.read(limit + 1 - len(data))):
+        data += chunk
+    return data
 
 
 def _site_host(site: str) -> str:
@@ -108,7 +129,7 @@ class LogoStore:
         self._session = session
         self._folder = folder
         # kept beside the served folder, not in it: the list of brands near home is nobody's business
-        self._index_path = folder.with_name(f"{folder.name}.json")
+        self._index_path = folder.with_name(f"{folder.name}-v2.json")
         self._index: dict[str, dict[str, Any]] = {}
         self._brands: dict[str, str] | None = None  # normalised name -> Wikidata id
         self._lock = asyncio.Lock()
@@ -117,6 +138,8 @@ class LogoStore:
         def load() -> dict:
             self._folder.mkdir(parents=True, exist_ok=True)
             (self._folder / "index.json").unlink(missing_ok=True)  # where 0.4.0 betas kept it
+            # 0.4.0 cut downloads short and wrongly marked brands "no logo": start over once
+            self._folder.with_name(f"{self._folder.name}.json").unlink(missing_ok=True)
             path = self._index_path
             return json.loads(path.read_text()) if path.exists() else {}
 
@@ -206,11 +229,21 @@ class LogoStore:
             )
         if fb := first("P2013"):
             candidates.append(f"https://graph.facebook.com/{quote(fb)}/picture?type=large")
+        trouble: _NetworkError | None = None
         for url in candidates:
-            if found := await self._image(url, IMAGE_HOSTS):
-                return found
+            try:
+                if found := await self._image(url, IMAGE_HOSTS):
+                    return found
+            except _NetworkError as err:
+                trouble = err  # try the next source, but do not call it "no logo"
         site = SITES.get(s)
-        return await self._site_icon(site) if site else (None, "")
+        if site:
+            found = await self._site_icon(site)
+            if found[0]:
+                return found
+        if trouble:
+            raise trouble
+        return None, ""
 
     async def _nsi(self) -> dict[str, str]:
         """Fuel brands the index places in Italy, Europe or everywhere: name -> Wikidata id."""
@@ -252,19 +285,23 @@ class LogoStore:
                 if r.status in (301, 302, 303, 307, 308) and "Location" in r.headers:
                     url = urljoin(url, r.headers["Location"])
                     continue
-                return r.status, r.content_type, await r.content.read(MAX_BYTES + 1)
+                return r.status, r.content_type, await _read(r.content, MAX_BYTES)
         return None
 
     async def _image(self, url: str, hosts: Iterable[str]) -> tuple[bytes, str] | None:
         try:
             got = await self._get(url, hosts)
-        except (TimeoutError, aiohttp.ClientError):
-            return None
+        except (TimeoutError, aiohttp.ClientError) as err:
+            raise _NetworkError(f"{url}: {err}") from err
         if not got:
             return None
         status, ctype, data = got
+        if status == 429 or status >= 500:
+            raise _NetworkError(f"{url}: HTTP {status}")
         ext = TYPES.get(ctype)
-        return (data, ext) if status == 200 and ext and 0 < len(data) <= MAX_BYTES else None
+        if status != 200 or not ext or len(data) > MAX_BYTES or not _is_image(data, ext):
+            return None
+        return data, ext
 
     async def _site_icon(self, site: str) -> tuple[bytes | None, str]:
         hosts = (_site_host(site),)
@@ -281,6 +318,9 @@ class LogoStore:
             if size and size < 64:
                 break  # the rest is smaller still: favicons look bad on a tile
             # icons on other hosts are refused by _get (no fetching of addresses a page names)
-            if found := await self._image(urljoin(site, href), hosts):
+            url = urljoin(site, href)
+            if url.startswith("http://") and _allowed("https://" + url[7:], hosts):
+                url = "https://" + url[7:]  # same site, old http link (e.g. loro.it)
+            if found := await self._image(url, hosts):
                 return found
         return None, ""

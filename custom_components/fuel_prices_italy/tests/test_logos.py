@@ -194,3 +194,62 @@ async def test_index_is_not_in_the_served_folder(store, tmp_path):
         m.get(NSI_URL, payload=NSI)
         await store.async_ensure(["Pompe Bianche", "Tamoil"])
     assert not (tmp_path / "logos" / "index.json").exists()
+
+
+async def test_bytes_that_are_not_an_image_are_refused(store):
+    # seen for real: a 1-byte body sent as image/png
+    with aioresponses() as m:
+        m.get(NSI_URL, payload=NSI)
+        m.get(WIKIDATA, payload=_claims(P154="Q8 logo.svg"))
+        m.get(re.compile(r"^https://commons\."), body=b"\n", content_type="image/png")
+        assert await store.async_ensure(["Q8"]) is False
+    assert store.url("Q8") is None
+
+
+async def test_image_server_busy_counts_as_network_trouble(store):
+    with aioresponses() as m:
+        m.get(NSI_URL, payload=NSI)
+        m.get(WIKIDATA, payload=_claims(P154="Q8 logo.svg"))
+        m.get(re.compile(r"^https://commons\."), status=429)
+        assert await store.async_ensure(["Q8"]) is False
+    assert store._index["q8"]["error"] is True
+
+
+async def test_whole_body_is_read_when_it_arrives_in_pieces():
+    import asyncio
+    from unittest.mock import MagicMock
+
+    import aiohttp
+
+    from custom_components.fuel_prices_italy.logos import _read
+
+    loop = asyncio.get_running_loop()
+    reader = aiohttp.StreamReader(MagicMock(), 2**16, loop=loop)
+    reader.feed_data(b"\x89")  # the network hands over one byte first (seen with Facebook)
+    loop.call_soon(reader.feed_data, b"PNG rest of the file")
+    loop.call_soon(reader.feed_eof)
+    assert await _read(reader, 1000) == b"\x89PNG rest of the file"
+    # and it stops past the limit
+    big = aiohttp.StreamReader(MagicMock(), 2**16, loop=loop)
+    big.feed_data(b"x" * 50)
+    big.feed_eof()
+    assert len(await _read(big, 10)) == 11
+
+
+async def test_site_icon_with_http_link_on_the_same_site_is_fetched_over_https(store):
+    page = '<link rel="apple-touch-icon" sizes="152x152" href="http://www.loro.it/touch-152.png">'
+    with aioresponses() as m:
+        m.get(NSI_URL, payload=NSI)
+        m.get("https://www.loro.it/", body=page, content_type="text/html")
+        m.get("https://www.loro.it/touch-152.png", body=PNG, content_type="image/png")
+        assert await store.async_ensure(["Loro"]) is True
+    assert store.url("Loro") == "/fuel_prices_italy/logos/loro.png"
+
+
+async def test_attempts_from_0_4_0_are_forgotten(hass, tmp_path):
+    # 0.4.0 read only the first piece of each download and marked brands "no logo" for a week
+    (tmp_path / "logos.json").write_text('{"q8": {"checked": 9999999999}}')
+    store = LogoStore(hass, async_get_clientsession(hass), tmp_path / "logos")
+    await store.async_load()
+    assert not (tmp_path / "logos.json").exists()
+    assert store._index == {}
