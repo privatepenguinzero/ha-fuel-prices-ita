@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import time
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
 from custom_components.fuel_prices_italy.api_client import CannotConnect
+from custom_components.fuel_prices_italy.const import PRICES_TTL_SECONDS
 from custom_components.fuel_prices_italy.coordinator import FuelPricesCoordinator
 
 
@@ -49,12 +51,17 @@ async def test_coordinator_uses_stale_cache_on_subsequent_error(
 ):
     coordinator._prices_cache = sample_prices
     coordinator._stations_cache = sample_stations
-    coordinator._prices_cached_at = 1.0
-    coordinator._stations_cached_at = 1.0
+    # The coordinator compares these with time.monotonic(), so set them relative to
+    # it: stations still fresh, prices just expired, whatever the machine's uptime.
+    now = time.monotonic()
+    coordinator._stations_cached_at = now
+    coordinator._prices_cached_at = now - PRICES_TTL_SECONDS - 1
 
-    with patch.object(coordinator._client, "fetch_prices", AsyncMock(side_effect=CannotConnect("net"))):
+    failing = AsyncMock(side_effect=CannotConnect("net"))
+    with patch.object(coordinator._client, "fetch_prices", failing):
         result = await coordinator._async_update_data()
 
+    failing.assert_awaited_once()
     assert result is not None
 
 
