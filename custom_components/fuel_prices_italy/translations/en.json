@@ -37,7 +37,8 @@
           "fuel_types": "Fuel types to monitor",
           "address": "Centre address (optional, leave empty to keep current centre)",
           "update_interval_hours": "Update interval",
-          "show_servito": "Include full-service (servito) prices"
+          "show_servito": "Include full-service (servito) prices",
+          "top_count": "Stations in the cheapest list"
         }
       }
     },
@@ -156,7 +157,7 @@
         "name": "Blue Diesel full service max"
       },
       "gasoline_self_top": {
-        "name": "Gasoline self-service cheapest 5"
+        "name": "Gasoline self-service cheapest {count}"
       },
       "gasoline_self_avg_7d": {
         "name": "Gasoline self-service 7-day average"
@@ -165,7 +166,7 @@
         "name": "Gasoline self-service 7-day trend"
       },
       "gasoline_servito_top": {
-        "name": "Gasoline full service cheapest 5"
+        "name": "Gasoline full service cheapest {count}"
       },
       "gasoline_servito_avg_7d": {
         "name": "Gasoline full service 7-day average"
@@ -174,7 +175,7 @@
         "name": "Gasoline full service 7-day trend"
       },
       "diesel_self_top": {
-        "name": "Diesel self-service cheapest 5"
+        "name": "Diesel self-service cheapest {count}"
       },
       "diesel_self_avg_7d": {
         "name": "Diesel self-service 7-day average"
@@ -183,7 +184,7 @@
         "name": "Diesel self-service 7-day trend"
       },
       "diesel_servito_top": {
-        "name": "Diesel full service cheapest 5"
+        "name": "Diesel full service cheapest {count}"
       },
       "diesel_servito_avg_7d": {
         "name": "Diesel full service 7-day average"
@@ -192,7 +193,7 @@
         "name": "Diesel full service 7-day trend"
       },
       "lpg_self_top": {
-        "name": "LPG self-service cheapest 5"
+        "name": "LPG self-service cheapest {count}"
       },
       "lpg_self_avg_7d": {
         "name": "LPG self-service 7-day average"
@@ -201,7 +202,7 @@
         "name": "LPG self-service 7-day trend"
       },
       "lpg_servito_top": {
-        "name": "LPG full service cheapest 5"
+        "name": "LPG full service cheapest {count}"
       },
       "lpg_servito_avg_7d": {
         "name": "LPG full service 7-day average"
@@ -210,7 +211,7 @@
         "name": "LPG full service 7-day trend"
       },
       "methane_self_top": {
-        "name": "Methane self-service cheapest 5"
+        "name": "Methane self-service cheapest {count}"
       },
       "methane_self_avg_7d": {
         "name": "Methane self-service 7-day average"
@@ -219,7 +220,7 @@
         "name": "Methane self-service 7-day trend"
       },
       "methane_servito_top": {
-        "name": "Methane full service cheapest 5"
+        "name": "Methane full service cheapest {count}"
       },
       "methane_servito_avg_7d": {
         "name": "Methane full service 7-day average"
@@ -228,7 +229,7 @@
         "name": "Methane full service 7-day trend"
       },
       "hvo_self_top": {
-        "name": "HVO self-service cheapest 5"
+        "name": "HVO self-service cheapest {count}"
       },
       "hvo_self_avg_7d": {
         "name": "HVO self-service 7-day average"
@@ -237,7 +238,7 @@
         "name": "HVO self-service 7-day trend"
       },
       "hvo_servito_top": {
-        "name": "HVO full service cheapest 5"
+        "name": "HVO full service cheapest {count}"
       },
       "hvo_servito_avg_7d": {
         "name": "HVO full service 7-day average"
@@ -246,7 +247,7 @@
         "name": "HVO full service 7-day trend"
       },
       "blue_diesel_self_top": {
-        "name": "Blue Diesel self-service cheapest 5"
+        "name": "Blue Diesel self-service cheapest {count}"
       },
       "blue_diesel_self_avg_7d": {
         "name": "Blue Diesel self-service 7-day average"
@@ -255,7 +256,7 @@
         "name": "Blue Diesel self-service 7-day trend"
       },
       "blue_diesel_servito_top": {
-        "name": "Blue Diesel full service cheapest 5"
+        "name": "Blue Diesel full service cheapest {count}"
       },
       "blue_diesel_servito_avg_7d": {
         "name": "Blue Diesel full service 7-day average"

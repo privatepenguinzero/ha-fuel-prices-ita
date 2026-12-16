@@ -159,6 +159,7 @@ class FuelTopStationsSensor(FuelSensorBase):
     ) -> None:
         super().__init__(coordinator, entry_id, fuel_type, is_self, mode_name)
         self._attr_native_unit_of_measurement = FUEL_UNITS.get(fuel_type, "EUR/L")
+        self._attr_translation_placeholders = {"count": str(coordinator.top_count)}
 
     # No state_class: the value duplicates the min sensor, and recording it as a
     # second long-term statistics series would double-count the same measurement.

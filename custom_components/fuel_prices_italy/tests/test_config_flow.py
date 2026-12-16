@@ -241,3 +241,14 @@ async def test_options_flow_address_geocode_failure(hass, mock_config_entry):
     assert result2["type"] == FlowResultType.FORM
     assert result2["errors"]["address"] == "geocode_failed"
     assert mock_config_entry.data["latitude"] == pytest.approx(41.9)
+
+
+async def test_options_flow_top_count(hass, mock_config_entry):
+    mock_config_entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
+    result2 = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        user_input={"radius_km": 10, "fuel_types": ["gasoline"], "update_interval_hours": "6",
+                    "show_servito": False, "top_count": 15},
+    )
+    assert result2["data"]["top_count"] == 15

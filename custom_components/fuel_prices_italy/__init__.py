@@ -10,8 +10,10 @@ from .const import (
     CONF_LONGITUDE,
     CONF_RADIUS_KM,
     CONF_SHOW_SERVITO,
+    CONF_TOP_COUNT,
     CONF_UPDATE_INTERVAL_HOURS,
     DEFAULT_SHOW_SERVITO,
+    DEFAULT_TOP_COUNT,
     DEFAULT_UPDATE_INTERVAL_HOURS,
     DOMAIN,
     PLATFORMS,
@@ -39,6 +41,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             CONF_UPDATE_INTERVAL_HOURS, DEFAULT_UPDATE_INTERVAL_HOURS
         ),
         history=history,
+        top_count=entry.options.get(CONF_TOP_COUNT, DEFAULT_TOP_COUNT),
     )
 
     await coordinator.async_config_entry_first_refresh()

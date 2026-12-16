@@ -37,7 +37,8 @@
           "fuel_types": "Fuel types to monitor",
           "address": "Centre address (optional, leave empty to keep current centre)",
           "update_interval_hours": "Update interval",
-          "show_servito": "Include full-service (servito) prices"
+          "show_servito": "Include full-service (servito) prices",
+          "top_count": "Stations in the cheapest list"
         }
       }
     },

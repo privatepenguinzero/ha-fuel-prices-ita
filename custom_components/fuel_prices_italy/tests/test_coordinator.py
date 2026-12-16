@@ -157,3 +157,28 @@ async def test_coordinator_setup_via_config_entry(hass, mock_config_entry, sampl
         "sensor.fuel_prices_italy_gasoline_self_service_cheapest_5"
     ).attributes["stations"]
     assert [s["price"] for s in ranking] == [1.789, 1.809]
+
+
+async def test_coordinator_ranks_top_count_stations(hass, history_store, sample_prices, sample_stations):
+    coord = FuelPricesCoordinator(
+        hass=hass,
+        session=MagicMock(),
+        latitude=41.9,
+        longitude=12.48,
+        radius_km=10,
+        fuel_types=["gasoline"],
+        show_servito=False,
+        update_interval_hours=6,
+        history=history_store,
+        top_count=1,
+    )
+    with (
+        patch.object(coord._client, "fetch_prices", AsyncMock(return_value=sample_prices)),
+        patch.object(coord._client, "fetch_stations", AsyncMock(return_value=sample_stations)),
+    ):
+        result = await coord._async_update_data()
+    assert len(result[("gasoline", True)]["top_stations"]) == 1
+
+
+async def test_coordinator_top_count_defaults_to_five(coordinator):
+    assert coordinator.top_count == 5

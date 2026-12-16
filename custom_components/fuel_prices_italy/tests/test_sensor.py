@@ -202,3 +202,10 @@ def test_new_sensors_enabled_by_default_only_for_gasoline_diesel_self():
     assert _make(FuelHistoryTrendSensor, "diesel", True)._attr_entity_registry_enabled_default
     assert not _make(FuelHistoryTrendSensor, "gasoline", False)._attr_entity_registry_enabled_default
     assert not _make(FuelTopStationsSensor, "lpg", True)._attr_entity_registry_enabled_default
+
+
+def test_top_sensor_name_shows_configured_count():
+    coordinator = _coordinator()
+    coordinator.top_count = 12
+    sensor = FuelTopStationsSensor(coordinator, "test_entry", "gasoline", True, "self")
+    assert sensor._attr_translation_placeholders == {"count": "12"}
