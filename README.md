@@ -49,7 +49,7 @@ This integration is part of the **HACS default store** — no custom repository 
 
 Or use the one-click badges above: the first opens the repository directly in your HACS, the second starts the setup wizard.
 
-> **Reconfigure tip:** After setup, go to the integration options to change the search radius, add or remove fuel types, adjust the update interval, toggle full-service prices, or move the search centre to a different address. You can also pick a person or device tracker under **Follow the position of**: each update then searches around their last known position (handy for one entry per driver).
+> **Reconfigure tip:** After setup, go to the integration options to change the search radius, add or remove fuel types, adjust the update interval, toggle full-service prices, or move the search centre to a different address. You can also pick a person or device tracker under **Follow the position of**: each update then searches around their last known position (handy for one entry per driver). The radius is also a **Search radius** number entity (1–50 km), so you can put a slider on a dashboard: changing it re-filters the stations already downloaded, without reloading the integration.
 >
 > **Monitoring multiple areas:** Add the integration more than once. Each entry can have its own search centre (an address override, or your HA home location by default), radius and fuel types — handy for watching prices around home and around work at the same time.
 

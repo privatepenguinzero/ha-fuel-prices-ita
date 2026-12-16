@@ -267,6 +267,11 @@
       "blue_diesel_servito_trend_7d": {
         "name": "Blue Diesel servito trend 7 giorni"
       }
+    },
+    "number": {
+      "radius": {
+        "name": "Raggio di ricerca"
+      }
     }
   }
 }

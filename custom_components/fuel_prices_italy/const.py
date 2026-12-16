@@ -162,7 +162,7 @@ KEY_DAYS_COLLECTED = "days_collected"
 KEY_HISTORY = "history"
 
 # --- HA platforms ---
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "number"]
 
 # --- Nominatim geocoding (used when HA home location is not configured) ---
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"

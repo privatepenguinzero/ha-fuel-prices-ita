@@ -44,7 +44,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
 
     await coordinator.async_config_entry_first_refresh()
-    hass.data[DOMAIN][entry.entry_id] = {"coordinator": coordinator}
+    hass.data[DOMAIN][entry.entry_id] = {"coordinator": coordinator, "loaded": _reload_key(entry)}
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload_on_options_update))
     return True
@@ -54,7 +54,21 @@ async def _async_reload_on_options_update(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> None:
     """Reload the config entry when options change."""
+    # A radius-only change (the slider entity) just re-filters the cached data.
+    stored = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if stored and stored["loaded"] == _reload_key(entry):
+        coordinator: FuelPricesCoordinator = stored["coordinator"]
+        if coordinator.radius_km != entry.data[CONF_RADIUS_KM]:
+            coordinator.radius_km = entry.data[CONF_RADIUS_KM]
+            await coordinator.async_refresh()
+        return
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+def _reload_key(entry: ConfigEntry) -> tuple:
+    """Everything that needs a reload when it changes: options and data except the radius."""
+    data = {k: v for k, v in entry.data.items() if k != CONF_RADIUS_KM}
+    return (repr(sorted(data.items())), repr(sorted(entry.options.items())))
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

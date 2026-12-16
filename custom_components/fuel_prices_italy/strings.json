@@ -48,5 +48,12 @@
     "error": {
       "geocode_failed": "Address not found. Try a more specific address or include the city name."
     }
+  },
+  "entity": {
+    "number": {
+      "radius": {
+        "name": "Search radius"
+      }
+    }
   }
 }
