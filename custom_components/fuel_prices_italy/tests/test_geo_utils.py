@@ -200,3 +200,9 @@ def test_aggregate_prices_last_updated_is_most_recent_date():
     newer = _record("2", "Benzina", 1.85) | {"dt_comu": "05/12/2026 07:30:00"}
     result = aggregate_prices([older, newer], "gasoline", is_self=True)
     assert result["last_updated"] == "05/12/2026 07:30:00"
+
+
+def test_top_cheapest_stations_carries_id_and_price_date():
+    top = top_cheapest_stations([_record(7, "Benzina", 1.799)], "gasoline", is_self=True, limit=5)
+    assert top[0]["id"] == 7
+    assert top[0]["updated"] == "22/05/2026 08:00:00"

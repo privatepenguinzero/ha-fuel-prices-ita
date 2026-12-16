@@ -121,10 +121,12 @@ def top_cheapest_stations(
     ranked = sorted(cheapest_per_station.values(), key=lambda r: r["price"])[:limit]
     return [
         {
+            "id": record["id"],
             "name": _station_label(record),
             "brand": record["brand"],
             "address": f"{record['address']}, {record['city']} ({record['province']})",
             "price": record["price"],
+            "updated": record["dt_comu"],
             "distance_km": record.get("distance_km"),
             "latitude": record["lat"],
             "longitude": record["lon"],
