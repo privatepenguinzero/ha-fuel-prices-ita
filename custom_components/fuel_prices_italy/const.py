@@ -156,6 +156,8 @@ ALL_STATS = [STAT_MIN, STAT_AVG, STAT_MAX]
 
 # --- Derived keys in the per-combination coordinator payload ---
 KEY_TOP_STATIONS = "top_stations"
+# hass.data key of the shared LogoStore (one per Home Assistant, not per entry)
+LOGOS_KEY = f"{DOMAIN}_logos"
 KEY_AVG_7D = "avg_7d"
 KEY_MIN_7D = "min_7d"
 KEY_MAX_7D = "max_7d"

@@ -1,9 +1,16 @@
 {
   "domain": "fuel_prices_italy",
   "name": "Fuel Prices Italy",
-  "codeowners": ["@nuggetz"],
+  "after_dependencies": [
+    "frontend"
+  ],
+  "codeowners": [
+    "@nuggetz"
+  ],
   "config_flow": true,
-  "dependencies": [],
+  "dependencies": [
+    "http"
+  ],
   "documentation": "https://github.com/nuggetz/ha-fuel-prices-ita",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/nuggetz/ha-fuel-prices-ita/issues",

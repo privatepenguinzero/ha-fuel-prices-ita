@@ -14,6 +14,7 @@ from .const import (
     DEFAULT_TOP_COUNT,
     DOMAIN,
     KEY_TOP_STATIONS,
+    LOGOS_KEY,
     PRICES_TTL_SECONDS,
     STAT_AVG,
     STATIONS_TTL_SECONDS,
@@ -136,4 +137,20 @@ class FuelPricesCoordinator(DataUpdateCoordinator[CoordinatorData]):
                 }
 
         await self._history.async_save()
+        brands = {
+            s["brand"]
+            for slot in result.values()
+            if slot
+            for s in slot[KEY_TOP_STATIONS]
+            if s.get("brand")
+        }
+        if brands and (store := self.hass.data.get(LOGOS_KEY)):
+            self.hass.async_create_background_task(
+                self._async_fetch_logos(store, brands), "fuel_prices_italy logos"
+            )
         return result
+
+    async def _async_fetch_logos(self, store: Any, brands: set[str]) -> None:
+        """Download missing brand logos; redraw the sensors when some arrived."""
+        if await store.async_ensure(brands):
+            self.async_update_listeners()

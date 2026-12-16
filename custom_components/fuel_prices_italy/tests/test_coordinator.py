@@ -229,3 +229,21 @@ async def test_coordinator_ranks_top_count_stations(hass, history_store, sample_
 
 async def test_coordinator_top_count_defaults_to_five(coordinator):
     assert coordinator.top_count == 5
+
+
+async def test_coordinator_asks_logos_for_listed_brands(coordinator, sample_prices, sample_stations):
+    from custom_components.fuel_prices_italy.const import LOGOS_KEY
+
+    store = MagicMock()
+    store.async_ensure = AsyncMock(return_value=True)
+    coordinator.hass.data[LOGOS_KEY] = store
+    with (
+        patch.object(coordinator._client, "fetch_prices", AsyncMock(return_value=sample_prices)),
+        patch.object(coordinator._client, "fetch_stations", AsyncMock(return_value=sample_stations)),
+        patch.object(coordinator, "async_update_listeners") as update,
+    ):
+        await coordinator.async_refresh()
+        await coordinator.hass.async_block_till_done()
+    store.async_ensure.assert_awaited_once()
+    assert set(store.async_ensure.await_args.args[0]) == {"Agip Eni", "IP"}
+    update.assert_called()

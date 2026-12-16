@@ -25,6 +25,7 @@ from .const import (
     KEY_MIN_7D,
     KEY_TOP_STATIONS,
     KEY_TREND_7D,
+    LOGOS_KEY,
     STAT_AVG,
     STAT_MAX,
     STAT_MIN,
@@ -176,8 +177,12 @@ class FuelTopStationsSensor(FuelSensorBase):
         slot = self._slot
         if slot is None:
             return {}
+        logos = self.coordinator.hass.data.get(LOGOS_KEY)
         return {
-            "stations": slot.get(KEY_TOP_STATIONS, []),
+            "stations": [
+                {**s, "logo": logos.url(s.get("brand")) if logos else None}
+                for s in slot.get(KEY_TOP_STATIONS, [])
+            ],
             "last_updated": slot.get("last_updated"),
             "radius_km": self.coordinator.radius_km,
         }

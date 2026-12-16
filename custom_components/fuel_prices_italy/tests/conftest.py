@@ -115,3 +115,16 @@ def mock_coordinator_data(sample_prices, sample_stations):
         },
         ("diesel", False): None,
     }
+
+
+@pytest.fixture(autouse=True)
+def no_logo_downloads(request):
+    """Integration setups in the tests must not try to download brand logos."""
+    if request.module.__name__.endswith("test_logos"):
+        yield
+        return
+    with patch(
+        "custom_components.fuel_prices_italy.logos.LogoStore.async_ensure",
+        AsyncMock(return_value=False),
+    ):
+        yield

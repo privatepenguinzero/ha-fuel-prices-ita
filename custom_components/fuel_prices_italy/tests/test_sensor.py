@@ -215,3 +215,22 @@ def test_top_sensor_name_shows_configured_count():
     coordinator.top_count = 12
     sensor = FuelTopStationsSensor(coordinator, "test_entry", "gasoline", True, "self")
     assert sensor._attr_translation_placeholders == {"count": "12"}
+
+
+def test_top_sensor_adds_logo_urls():
+    from custom_components.fuel_prices_italy.const import LOGOS_KEY
+
+    coordinator = _coordinator()
+    store = MagicMock()
+    store.url = lambda brand: f"/fuel_prices_italy/logos/{brand.lower()}.png" if brand else None
+    coordinator.hass.data = {LOGOS_KEY: store}
+    sensor = FuelTopStationsSensor(coordinator, "test_entry", "gasoline", True, "self")
+    stations = sensor.extra_state_attributes["stations"]
+    assert all(s["logo"] == f"/fuel_prices_italy/logos/{s['brand'].lower()}.png" for s in stations)
+
+
+def test_top_sensor_without_logo_store():
+    coordinator = _coordinator()
+    coordinator.hass.data = {}
+    sensor = FuelTopStationsSensor(coordinator, "test_entry", "gasoline", True, "self")
+    assert all(s["logo"] is None for s in sensor.extra_state_attributes["stations"])

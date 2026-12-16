@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+from pathlib import Path
+
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.typing import ConfigType
 
 from .const import (
     CONF_FUEL_TYPES,
@@ -17,10 +22,27 @@ from .const import (
     DEFAULT_TOP_COUNT,
     DEFAULT_UPDATE_INTERVAL_HOURS,
     DOMAIN,
+    LOGOS_KEY,
     PLATFORMS,
 )
 from .coordinator import FuelPricesCoordinator
 from .history import PriceHistoryStore
+from .logos import URL_PATH as LOGOS_URL_PATH
+from .logos import LogoStore
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Shared by all entries: the brand logo store and the URL that serves it."""
+    folder = Path(hass.config.path(".storage", f"{DOMAIN}_logos"))
+    store = LogoStore(hass, async_get_clientsession(hass), folder)
+    await store.async_load()
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(LOGOS_URL_PATH, str(folder), True)]
+    )
+    hass.data[LOGOS_KEY] = store
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
