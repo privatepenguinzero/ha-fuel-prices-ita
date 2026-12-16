@@ -192,3 +192,9 @@ def test_top_cheapest_stations_carries_location_and_distance():
 
 def test_top_cheapest_stations_empty_when_no_match():
     assert top_cheapest_stations([], "gasoline", is_self=True, limit=5) == []
+
+
+def test_top_cheapest_stations_carries_id_and_price_date():
+    top = top_cheapest_stations([_record(7, "Benzina", 1.799)], "gasoline", is_self=True, limit=5)
+    assert top[0]["id"] == 7
+    assert top[0]["updated"] == "22/05/2026 08:00:00"

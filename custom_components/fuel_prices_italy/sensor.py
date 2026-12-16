@@ -148,6 +148,8 @@ class FuelTopStationsSensor(FuelSensorBase):
 
     _attr_icon = "mdi:format-list-numbered"
     _key = "top"
+    # The list changes at every refresh and would bloat the recorder database.
+    _unrecorded_attributes = frozenset({"stations"})
 
     def __init__(
         self,

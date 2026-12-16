@@ -174,7 +174,7 @@ Il sensore **cheapest 5** porta con sé la classifica:
 
 | Attributo | Tipo | Descrizione |
 | --- | --- | --- |
-| `stations` | list | Fino a 5 voci, dalla più economica, ognuna con `name`, `brand`, `address`, `price`, `distance_km`, `latitude`, `longitude` |
+| `stations` | list | Fino a 5 voci, dalla più economica, ognuna con `id` (codice MIMIT dell'impianto), `name`, `brand`, `address`, `price`, `updated` (quando il distributore ha comunicato quel prezzo, `gg/MM/aaaa HH:mm:ss`), `distance_km`, `latitude`, `longitude`. Non salvato nello storico del recorder |
 | `last_updated` | string | Timestamp dei dati MIMIT |
 | `radius_km` | float | Raggio di ricerca attualmente in uso |
 

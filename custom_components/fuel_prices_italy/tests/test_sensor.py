@@ -202,3 +202,9 @@ def test_new_sensors_enabled_by_default_only_for_gasoline_diesel_self():
     assert _make(FuelHistoryTrendSensor, "diesel", True)._attr_entity_registry_enabled_default
     assert not _make(FuelHistoryTrendSensor, "gasoline", False)._attr_entity_registry_enabled_default
     assert not _make(FuelTopStationsSensor, "lpg", True)._attr_entity_registry_enabled_default
+
+
+def test_top_stations_list_not_recorded():
+    from custom_components.fuel_prices_italy.sensor import FuelTopStationsSensor
+
+    assert "stations" in FuelTopStationsSensor._unrecorded_attributes

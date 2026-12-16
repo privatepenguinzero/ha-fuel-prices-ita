@@ -147,7 +147,7 @@ The **cheapest 5** sensor carries the ranking itself:
 
 | Attribute | Type | Description |
 | --- | --- | --- |
-| `stations` | list | Up to 5 entries, cheapest first, each with `name`, `brand`, `address`, `price`, `distance_km`, `latitude`, `longitude` |
+| `stations` | list | Up to 5 entries, cheapest first, each with `id` (MIMIT station id), `name`, `brand`, `address`, `price`, `updated` (when the station reported that price, `dd/MM/yyyy HH:mm:ss`), `distance_km`, `latitude`, `longitude`. Not stored in the recorder history |
 | `last_updated` | string | Timestamp of the MIMIT data |
 | `radius_km` | float | Search radius currently in use |
 
