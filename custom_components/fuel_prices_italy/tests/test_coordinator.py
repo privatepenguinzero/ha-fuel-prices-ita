@@ -157,3 +157,50 @@ async def test_coordinator_setup_via_config_entry(hass, mock_config_entry, sampl
         "sensor.fuel_prices_italy_gasoline_self_service_cheapest_5"
     ).attributes["stations"]
     assert [s["price"] for s in ranking] == [1.789, 1.809]
+
+
+def _tracking_coordinator(hass, history_store, entity_id):
+    return FuelPricesCoordinator(
+        hass=hass,
+        session=MagicMock(),
+        latitude=41.9,
+        longitude=12.48,
+        radius_km=10,
+        fuel_types=["gasoline"],
+        show_servito=False,
+        update_interval_hours=6,
+        history=history_store,
+        track_entity=entity_id,
+    )
+
+
+async def _refresh(coord, sample_prices, sample_stations):
+    with (
+        patch.object(coord._client, "fetch_prices", AsyncMock(return_value=sample_prices)),
+        patch.object(coord._client, "fetch_stations", AsyncMock(return_value=sample_stations)),
+    ):
+        await coord._async_update_data()
+
+
+async def test_coordinator_follows_tracked_entity(hass, history_store, sample_prices, sample_stations):
+    hass.states.async_set("person.driver", "not_home", {"latitude": 45.46, "longitude": 9.19})
+    coord = _tracking_coordinator(hass, history_store, "person.driver")
+    await _refresh(coord, sample_prices, sample_stations)
+    assert (coord.latitude, coord.longitude) == (45.46, 9.19)
+
+
+async def test_coordinator_keeps_centre_without_coordinates(
+    hass, history_store, sample_prices, sample_stations
+):
+    hass.states.async_set("person.driver", "unknown", {})
+    coord = _tracking_coordinator(hass, history_store, "person.driver")
+    await _refresh(coord, sample_prices, sample_stations)
+    assert (coord.latitude, coord.longitude) == (41.9, 12.48)
+
+
+async def test_coordinator_keeps_centre_when_entity_is_gone(
+    hass, history_store, sample_prices, sample_stations
+):
+    coord = _tracking_coordinator(hass, history_store, "person.removed")
+    await _refresh(coord, sample_prices, sample_stations)
+    assert (coord.latitude, coord.longitude) == (41.9, 12.48)

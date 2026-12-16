@@ -10,6 +10,7 @@ from .const import (
     CONF_LONGITUDE,
     CONF_RADIUS_KM,
     CONF_SHOW_SERVITO,
+    CONF_TRACK_ENTITY,
     CONF_UPDATE_INTERVAL_HOURS,
     DEFAULT_SHOW_SERVITO,
     DEFAULT_UPDATE_INTERVAL_HOURS,
@@ -39,6 +40,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             CONF_UPDATE_INTERVAL_HOURS, DEFAULT_UPDATE_INTERVAL_HOURS
         ),
         history=history,
+        track_entity=entry.options.get(CONF_TRACK_ENTITY),
     )
 
     await coordinator.async_config_entry_first_refresh()

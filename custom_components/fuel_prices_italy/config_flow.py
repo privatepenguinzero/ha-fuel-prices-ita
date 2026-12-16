@@ -9,6 +9,8 @@ from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResu
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    EntitySelector,
+    EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -25,6 +27,7 @@ from .const import (
     CONF_LONGITUDE,
     CONF_RADIUS_KM,
     CONF_SHOW_SERVITO,
+    CONF_TRACK_ENTITY,
     CONF_UPDATE_INTERVAL_HOURS,
     DEFAULT_FUEL_TYPES,
     DEFAULT_RADIUS_KM,
@@ -237,6 +240,11 @@ class FuelPricesOptionsFlow(OptionsFlow):
                             user_input[CONF_UPDATE_INTERVAL_HOURS]
                         ),
                         CONF_SHOW_SERVITO: user_input[CONF_SHOW_SERVITO],
+                        **(
+                            {CONF_TRACK_ENTITY: user_input[CONF_TRACK_ENTITY]}
+                            if user_input.get(CONF_TRACK_ENTITY)
+                            else {}
+                        ),
                     }
                 )
 
@@ -251,6 +259,10 @@ class FuelPricesOptionsFlow(OptionsFlow):
                     default=current_data.get(CONF_FUEL_TYPES, DEFAULT_FUEL_TYPES),
                 ): _fuel_selector(),
                 vol.Optional(CONF_ADDRESS): TextSelector(),
+                vol.Optional(
+                    CONF_TRACK_ENTITY,
+                    description={"suggested_value": current_opts.get(CONF_TRACK_ENTITY)},
+                ): EntitySelector(EntitySelectorConfig(domain=["person", "device_tracker"])),
                 vol.Required(
                     CONF_UPDATE_INTERVAL_HOURS,
                     default=str(
