@@ -246,9 +246,11 @@ show_date: true      # facoltativo
 ```
 
 I loghi vengono scaricati la prima volta che un marchio compare vicino a te, dall'indice dei marchi di
-OpenStreetMap e da Wikidata (logo, immagine della pagina Facebook o icona del sito), e salvati in
-`.storage/fuel_prices_italy_logos`. I marchi senza logo noto hanno l'icona della pompa e vengono riprovati
-dopo una settimana. I loghi sono marchi dei rispettivi proprietari: l'integrazione non ne contiene nessuno.
+OpenStreetMap e da Wikidata (il logo su Wikimedia Commons, altrimenti l'immagine della pagina Facebook;
+per alcuni marchi regionali l'icona del loro sito), e salvati in `.storage/fuel_prices_italy_logos`. Vengono
+contattati solo quegli indirizzi fissi e tenute solo immagini PNG, JPEG e WebP. I marchi senza logo noto
+hanno l'icona della pompa e vengono riprovati dopo una settimana (dopo un'ora se mancava la rete). I loghi
+sono marchi dei rispettivi proprietari: l'integrazione non ne contiene nessuno.
 
 ## Esempi di schede per la Dashboard
 

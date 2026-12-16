@@ -218,9 +218,11 @@ show_date: true      # optional
 ```
 
 Logos are downloaded the first time a brand shows up near you, from the OpenStreetMap brand index and
-Wikidata (logo, Facebook picture or the brand's website icon), and kept in `.storage/fuel_prices_italy_logos`.
-Brands without a known logo get a pump icon and are tried again after a week. Logos are trademarks of their
-owners; nothing is bundled with the integration.
+Wikidata (the logo on Wikimedia Commons, else the Facebook page picture; a few regional brands by their
+website's icon), and kept in `.storage/fuel_prices_italy_logos`. Only those fixed hosts are contacted, and
+only PNG, JPEG and WebP images are kept. Brands without a known logo get a pump icon and are tried again
+after a week (after an hour if the network was down). Logos are trademarks of their owners; nothing is
+bundled with the integration.
 
 ## Dashboard card examples
 
