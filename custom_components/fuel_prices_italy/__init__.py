@@ -88,6 +88,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data[DOMAIN][entry.entry_id] = {"coordinator": coordinator, "loaded": _reload_key(entry)}
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload_on_options_update))
+    if entry.options.get(CONF_TRACK_ENTITY):
+        entry.async_on_unload(coordinator.async_follow())
     return True
 
 

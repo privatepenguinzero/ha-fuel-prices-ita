@@ -247,3 +247,46 @@ async def test_coordinator_asks_logos_for_listed_brands(coordinator, sample_pric
     store.async_ensure.assert_awaited_once()
     assert set(store.async_ensure.await_args.args[0]) == {"Agip Eni", "IP"}
     update.assert_called()
+
+
+async def _setup_tracking(hass, mock_config_entry, sample_prices, sample_stations, stack):
+    from custom_components.fuel_prices_italy.const import CONF_TRACK_ENTITY, DOMAIN
+
+    hass.states.async_set("person.driver", "home", {"latitude": 41.9, "longitude": 12.48})
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry, options={**mock_config_entry.options, CONF_TRACK_ENTITY: "person.driver"}
+    )
+    fetch = stack.enter_context(patch(
+        "custom_components.fuel_prices_italy.coordinator.MimitApiClient.fetch_prices",
+        AsyncMock(return_value=sample_prices),
+    ))
+    stack.enter_context(patch(
+        "custom_components.fuel_prices_italy.coordinator.MimitApiClient.fetch_stations",
+        AsyncMock(return_value=sample_stations),
+    ))
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    return hass.data[DOMAIN][mock_config_entry.entry_id]["coordinator"], fetch
+
+
+async def test_moving_person_refreshes_the_list(hass, mock_config_entry, sample_prices, sample_stations):
+    from contextlib import ExitStack
+
+    with ExitStack() as stack:
+        coord, _ = await _setup_tracking(hass, mock_config_entry, sample_prices, sample_stations, stack)
+        hass.states.async_set("person.driver", "not_home", {"latitude": 45.46, "longitude": 9.19})
+        await hass.async_block_till_done()
+        assert (coord.latitude, coord.longitude) == (45.46, 9.19)
+
+
+async def test_small_moves_do_not_refresh(hass, mock_config_entry, sample_prices, sample_stations):
+    from contextlib import ExitStack
+
+    with ExitStack() as stack:
+        coord, fetch = await _setup_tracking(hass, mock_config_entry, sample_prices, sample_stations, stack)
+        calls = fetch.call_count
+        hass.states.async_set("person.driver", "home", {"latitude": 41.901, "longitude": 12.481})
+        await hass.async_block_till_done()
+        assert fetch.call_count == calls
+        assert (coord.latitude, coord.longitude) == (41.9, 12.48)
